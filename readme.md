@@ -1,200 +1,157 @@
-# sansan0/useful-userscripts
+# 实用浏览器脚本
 
-> 如果你不小心偶遇 bug，可以提 issues 让我瞧瞧，
-> 如果项目凑活的帮到你了，麻烦点个 star ⭐ 给到我点更新的动力呗~
+> 💡 第一次安装用户脚本？先看[**首次使用指南**](#setup)。已配置好 Tampermonkey 的用户可以直接点击 **安装**，或点击脚本名称查看用法。
 
-## 前置要求：安装 Tampermonkey
+<a name="scripts"></a>
 
-在使用这些脚本之前，你需要先安装 Tampermonkey 浏览器扩展。
+| 脚本 | 功能 | 操作 |
+| --- | --- | --- |
+| [知乎复制与 AI 分析](#zhihu-copy-ai) | 复制图文、导出图片、用 AI 分析回答 | [**安装**](https://raw.githubusercontent.com/sansan0/useful-userscripts/master/zhihu/zhihu-copy-ai.user.js)&nbsp;·&nbsp;[源码](zhihu/zhihu-copy-ai.user.js) |
+| [B 站 UP 主过滤器](#bilibili-up-filter) | 隐藏指定 UP 主的视频卡片 | [**安装**](https://raw.githubusercontent.com/sansan0/useful-userscripts/master/bilibili/bilibili-up-filter.user.js)&nbsp;·&nbsp;[源码](bilibili/bilibili-up-filter.user.js) |
+| [网站时长统计](#website-time-tracker) | 查看当前网站的今日时长和历史记录 | [**安装**](https://raw.githubusercontent.com/sansan0/useful-userscripts/master/website-time-tracker.user.js)&nbsp;·&nbsp;[源码](website-time-tracker.user.js) |
+| [视频音量与倍速](#video-volume-speed-controller) | 用快捷键放大音量、微调播放速度 | [**安装**](https://raw.githubusercontent.com/sansan0/useful-userscripts/master/video-volume-speed-controller.user.js)&nbsp;·&nbsp;[源码](video-volume-speed-controller.user.js) |
 
-### 安装地址
+## 📖 使用说明
 
-- Chrome：[Chrome 网上应用店](https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo)
-- Edge：[Microsoft Edge 加载项](https://microsoftedge.microsoft.com/addons/detail/tampermonkey/iikmkjmpaadaobahmlepeloendndfphd)
+<details id="zhihu-copy-ai">
+<summary>👉 点击展开：<strong>知乎复制与 AI 分析</strong>（复制图文、导出 PNG、配置 AI 模型）</summary>
+<br>
 
-### 开启开发者模式
+打开知乎问题页，找到回答旁的「复制」「导出」和「AI分析」。**复制和导出可以直接使用，无需配置 AI。**
 
-通过扩展管理页面开启浏览器的开发者模式：
+| 想做什么 | 如何操作 |
+| --- | --- |
+| 复制正文 | 点击「复制」，再粘贴到笔记或文档中。默认只复制文字。 |
+| 连同图片一起复制 | 点击页面左侧的 ⚙，勾选「包含图片」，再点击「复制」。粘贴目标需支持富文本。 |
+| 导出整张图片 | 点击「导出」，等待成功提示后粘贴到聊天窗口或文档中。PNG 图片会写入剪贴板。 |
 
-1. Chrome: 访问 `chrome://extensions/`
-   Edge: 访问 `edge://extensions/`
-2. 在右上角或者左侧找到并开启 "Developer mode"（开发者模式）开关
+**用 AI 分析回答（可选）**
 
----
+1. 点击页面左侧的 ⚙ →「AI 设置」→「模型」→「添加新模型」。
+2. 填写名称，选择 API 协议，输入服务商提供的 API Key 和模型 ID。使用自定义接口时，填写 API Base URL，核对「请求 URL 预览」后点击「添加」。
+3. 点击回答旁的「AI分析」，选择模型和提示词，点击「开始分析」。可以随时停止，也可以在左侧 ⚙ →「历史记录」中回看结果。
 
-## 脚本列表
+将鼠标移到「AI分析」上，直接选择提示词即可在后台启动分析。可以同时分析多条回答，点击右下角的通知气泡查看进度。
 
-经过优化后的表格如下:
+> 💡 启动分析会将回答正文和提示词发送到你配置的模型服务，可能产生 API 费用。模型配置和分析历史保存在 Tampermonkey 中。
 
-| 脚本名称 | 描述 | 源码 | 文档 | 安装 |
-| --- | --- | --- | --- | --- |
-| Claude 对话导出工具 | 将 Claude 对话和附件以 markdown 形式导出 | [claude-markdown-exporter.user.js](claude/claude-markdown-exporter.user.js) | [详情](#claude-markdown-exporter) | [install](https://raw.githubusercontent.com/sansan0/useful-userscripts/master/claude/claude-markdown-exporter.user.js)|
-| Claude mermaid 图表查看 | 在线查看 Claude 对话中存在的 mermaid 图表 | [claude-mermaid-viewer.user.js](claude/claude-mermaid-viewer.user.js) | [详情](#claude-mermaid-viewer) |[install](https://raw.githubusercontent.com/sansan0/useful-userscripts/master/claude/claude-mermaid-viewer.user.js) |
-| Bilibili UP 主过滤器 | 过滤屏蔽掉一些 Bilibili UP 主的视频 | [bilibili-up-filter.user.js](bilibili/bilibili-up-filter.user.js) | [详情](#bilibili-up-filter) |[install](https://raw.githubusercontent.com/sansan0/useful-userscripts/master/bilibili/bilibili-up-filter.user.js) |
-| 网站在线时长统计(通用) | 追踪和统计网站访问时长 | [website-time-tracker.user.js](website-time-tracker.user.js) | [详情](#website-time-tracker) | [install](https://raw.githubusercontent.com/sansan0/useful-userscripts/master/website-time-tracker.user.js)|
-| 控制网页视频的音量和播放速度 | 实现视频音量突破 100%限制（无需调整电脑系统音量）和精确调整播放速度（0.1 倍速为单位） | [video-volume-speed-controller.user.js](video-volume-speed-controller.user.js) | | [install](https://raw.githubusercontent.com/sansan0/useful-userscripts/master/video-volume-speed-controller.user.js)|
+脚本在 `www.zhihu.com` 和 `zhuanlan.zhihu.com` 上运行，也会拦截部分统计、错误上报和广告请求。
 
+### 🧩 搭配 SanFrame，把知乎文章存到本地
 
----
+SanFrame 是作者开发的剪贴板工具。<br>
+在知乎复制的正文、导出的长图，都会[**自动保存到本地**](https://ocr.sandev.cc/zh/)。
 
-## claude-markdown-exporter
+<a href="https://ocr.sandev.cc/zh/"><img src="https://raw.githubusercontent.com/sansan0/TrendRadar/master/_image/banner-sanframe.webp" alt="访问 SanFrame 官网，了解剪贴板与资料管理工作台" width="100%"></a>
 
-> 一个用于导出 Claude AI 对话内容的增强版脚本。支持完整的对话导出，包括文本附件和图片附件（不包括 pdf 等）
+**拖一拖，零碎内容就能成组。** 截图、复制的文字和文件随手收在本机，直接拖进笔记、画板或计划。随时回看关联原图，用完一键归档。还可按需接入 AI、跨设备互传。
 
-### 参考来源
+**[了解并下载 SanFrame →](https://ocr.sandev.cc/zh/)** · Windows / macOS · 全部功能免费 · 无需账号 · [零遥测](https://ocr.sandev.cc/zh/privacy/)
 
-本脚本参考了 [claude-chat-exporter](https://github.com/agarwalvishal/claude-chat-exporter) ，原项目采用 Console 注入方式实现（在浏览器开发者工具的控制台中复制粘贴运行代码）但因缺少维护现已无法导出正常内容
-（其实更好的方式是抓 json ，但都顺着原项目的思路做完了，能凑活用就行
+> 💡 在 SanFrame 里，把想留着的文章拖进「收藏」，也可以把几条回答拖进同一篇笔记，方便对照阅读。
 
-### 功能对比
+</details>
 
-原始功能:
+<details id="bilibili-up-filter">
+<summary>👉 点击展开：<strong>B 站 UP 主过滤器</strong>（管理屏蔽列表、查看最近关注）</summary>
+<br>
 
-- [x] 支持代码块导出
-- [x] 导出对话内容为 Markdown 格式
-- [x] console 注入后直接导出为 claude_conversation.md
+在 B 站首页，将鼠标移到视频卡片的 UP 主昵称上，勾选「屏蔽该UP主」。播放页的 UP 主头像旁也有这个选项。
 
-新增功能:
+**页面右侧的快捷入口**
 
-- [x] 通过固定的下载按钮下载对话
-- [x] 支持文本附件的导出
-- [x] 支持图片附件的导出（以 Base64 格式）
-- [x] 添加附件统计功能（显示文本和图片附件数量）
-- [x] 优化的界面提示（弹窗通知）
-- [x] 文件名自动包含 Claude 版本信息和对话名
+| 将鼠标移到 | 可以做什么 |
+| --- | --- |
+| **手动屏蔽ID** | 输入 UP 主的数字 UID，按 <kbd>Enter</kbd> 确认屏蔽。 |
+| **已屏蔽** | 点击昵称旁的「移除」取消屏蔽，刷新页面即可重新加载视频卡片。 |
+| **关注者** | 登录后可查看最近关注的 UP 主和关注日期，点击昵称可打开个人空间。 |
 
-### 安装和使用
+> 💡 脚本仅在 `www.bilibili.com` 上运行。屏蔽列表保存在当前浏览器中，清除该站点的数据会删除列表。
 
-1. 安装 Tampermonkey 浏览器扩展
-2. 安装该脚本到 Tampermonkey
-3. 访问 Claude 聊天界面，点击右下角的 "Download Conversation" 按钮即可导出对话
+![B 站 UP 主过滤器的侧边栏和屏蔽列表](_image/bilibili-up-filter.png)
 
-### 使用注意
+</details>
 
-- 导出过程中如有附件，会自动点击打开附件以获取内容
-- 图片附件将被转换为 Base64 格式内嵌在 Markdown 文件中
-- 导出完成后会显示附件统计信息
-- 双击页面任意位置可以关闭统计提示
+<details id="website-time-tracker">
+<summary>👉 点击展开：<strong>网站时长统计</strong>（调整计时浮窗、查看历史记录）</summary>
+<br>
 
-![claude-markdown-exporter](_image/claude-markdown-exporter.png)
+打开 HTTP 或 HTTPS 网页后，浮窗中的「今日在线」会显示当前网站当天的累计时长。
 
-## claude-mermaid-viewer
+- **拖动浮窗** 可调整位置，**双击浮窗** 可收起或展开。
+- 点击 **「查看统计」** 可查看当前网站每天的在线时长。点击弹窗外的区域即可关闭。
 
-> 一个用于 Claude 的用户脚本,提供便捷的 Mermaid 图表查看和交互功能。让 Mermaid 图表展示更加直观、美观。
+> 💡 计时数据保存在 Tampermonkey 中。脚本按域名的最后两段合并统计，例如 `www.bilibili.com` 和 `space.bilibili.com` 共用一个计时器。
 
-### 主要功能
+![网站时长统计的今日在线计时器](_image/website-time-tracker.png)
 
-- [x] 一键查看 Mermaid 图表
-  - 点击代码块左上角的按钮打开查看器
-  - 支持缩放、平移等交互操作
-- [x] 丰富的图表交互功能
-  - [x] 缩放控制
-    - 支持放大/缩小图表
-    - 一键重置图表大小
-  - [x] 平移操作
-    - 拖拽移动图表位置
-    - 自由调整查看角度
-  - [x] 导出功能
-    - 支持导出 PNG 格式
-    - 保持图表清晰度
+</details>
 
-### 安装和使用
+<details id="video-volume-speed-controller">
+<summary>👉 点击展开：<strong>视频音量与倍速</strong>（快捷键速查、恢复默认值）</summary>
+<br>
 
-1. 安装 Tampermonkey 浏览器扩展
-2. 安装该脚本到 Tampermonkey
-3. 访问 Claude 聊天页面即可使用
-4. 使用方式:
-   - 当 Claude 输出包含 Mermaid 图表时,点击代码块左上角的按钮
-   - 在弹出的查看器中可以:
-     - 使用缩放按钮调整图表大小
-     - 拖拽移动图表位置
-     - 点击下载按钮导出 PNG 图片
+在 HTTPS 网页上使用以下快捷键。每次按键都会调整当前页面的所有视频，屏幕中央会短暂显示新的倍数。
 
-### 使用注意
+| 调整项 | 减小 | 增大 | 每次调整 |
+| --- | --- | --- | --- |
+| 音量 | <kbd>Ctrl</kbd> + <kbd>-</kbd> | <kbd>Ctrl</kbd> + <kbd>=</kbd> | 0.1 倍 |
+| 播放速度 | <kbd>Ctrl</kbd> + <kbd>[</kbd> | <kbd>Ctrl</kbd> + <kbd>]</kbd> | 0.1 倍 |
 
-- 仅支持 Claude 中的 Mermaid 图表查看
-- 导出的 PNG 图片会保存到本地下载目录
-- 支持所有 Mermaid 支持的图表类型
-- 图表渲染依赖 Mermaid.js 库,首次使用可能需要加载
+> 💡 音量可以放大到 100% 以上。浏览器会按站点记住设置，将音量和播放速度都调回 `1` 倍即可恢复默认值。
 
-![claude-markdown-exporter](_image/claude-mermaid-viewer1.png)
-![claude-markdown-exporter](_image/claude-mermaid-viewer2.png)
+</details>
 
----
+<a name="setup"></a>
 
-## bilibili-up-filter
+## 🚀 首次使用
 
-> 一个用于 B 站的用户脚本，提供快速屏蔽和管理 UP 主内容的功能，以及便捷的 UP 主访问方式。
+Tampermonkey（篡改猴）是一个浏览器扩展，负责安装和运行用户脚本。前两步只需在常用浏览器里做一次，之后每个脚本都可以单独安装。
 
-### 主要功能
+### 1. 安装 Tampermonkey
 
-- [x] 鼠标悬停显示屏蔽选项
-- [x] 一键屏蔽/取消屏蔽 UP 主
-- [x] 通过输入 UP ID 直接屏蔽
-- [x] 自动过滤被屏蔽 UP 主的所有内容
-- [x] 右侧固定的三个快捷入口
-  - [x] 输入 ID 快速屏蔽
-  - [x] 查看已屏蔽列表
-    - 支持快速移除屏蔽
-    - 屏蔽列表完整管理
-    - 支持直接跳转空间
-  - [x] 查看关注列表
-    - 显示最近关注的 UP 主
-    - 支持直接跳转空间，包含关注时间信息
+以下步骤适用于电脑版 Chrome 和 Edge。选择你平时使用的浏览器，打开对应的商店安装扩展。
 
-### 安装和使用
+| 浏览器 | 安装入口 | 依次点击 |
+| --- | --- | --- |
+| Chrome | [Chrome 网上应用店](https://chromewebstore.google.com/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo) | 「添加至 Chrome」→「添加扩展程序」 |
+| Edge | [Microsoft Edge 加载项](https://microsoftedge.microsoft.com/addons/detail/tampermonkey/iikmkjmpaadaobahmlepeloendndfphd) | 「获取」→「添加扩展」 |
 
-1. 安装 Tampermonkey 浏览器扩展
-2. 安装该脚本到 Tampermonkey
-3. 访问任意 B 站页面即可使用
-4. 通过以下方式屏蔽 UP 主：
-   - 在 b 站首页，鼠标悬停在 UP 主名字上方，点击屏蔽选项
-   - 点击右侧紫色按钮，输入 UP 主 ID 直接屏蔽
-   - 视频播放页面的用户顶部有屏蔽选项
-5. 通过悬停右侧按钮查看：
-   - 已屏蔽 UP 主列表（蓝色按钮）
-   - 最近关注列表（粉色按钮）
+### 2. 允许 Tampermonkey 运行脚本
 
-### 使用注意
+1. 新建一个标签页，把对应的地址粘贴到浏览器地址栏，按 <kbd>Enter</kbd> 打开扩展管理页。
+   - Chrome 用 `chrome://extensions/`
+   - Edge 用 `edge://extensions/`
+2. 找到 **Tampermonkey**，确认扩展已启用，点击「详情」或「详细信息」。
+3. 开启 **「允许用户脚本」**。如果没有这个开关，返回扩展管理页，开启 **「开发者模式」**。两者开启一个即可。[查看官方图解](https://www.tampermonkey.net/faq.php?locale=zh&q=Q209)
 
-- 需要登录 B 站账号才能使用完整功能（最近关注功能）
-- 屏蔽列表数据保存在本地，清除浏览器数据会导致丢失
-- 通过 ID 屏蔽的 UP 主，在屏蔽列表中初始显示为 ID，不影响过滤效果，当该 UP 主内容出现时首页并过滤成功后会自动更新为昵称
+### 3. 安装你需要的脚本
 
-![bilibili-up-filter](_image/bilibili-up-filter.png)
+1. 回到本页的[脚本列表](#scripts)，点击对应行的 **安装**。「源码」链接用于阅读代码。
+2. Tampermonkey 会打开安装确认页。对照下表核对英文脚本名，查看脚本适用的网站，确认无误后点击 **「安装」**。
+3. 打开脚本适用的网页。如果网页已经打开，刷新一次即可。以后访问这些网页时，脚本会自动运行。
 
----
+### 4. 确认脚本已生效
 
-## website-time-tracker
+| 脚本及安装页名称 | 如何确认已生效 |
+| --- | --- |
+| 知乎复制与 AI 分析<br>`zhihu-copy-ai` | 打开知乎问题页，点击回答旁的「复制」，将正文粘贴到记事本中即可验证。 |
+| B 站 UP 主过滤器<br>`bilibili-up-filter` | 打开 [B 站首页](https://www.bilibili.com/)，页面右侧会出现「手动屏蔽ID」和「已屏蔽」。 |
+| 网站时长统计<br>`website-time-tracker` | 打开一个普通网页，找到「今日在线」浮窗，等几秒看看计时是否增加。 |
+| 视频音量与倍速<br>`video-volume-speed-controller` | 在 HTTPS 网页上播放视频，按 <kbd>Ctrl</kbd> + <kbd>]</kbd>，屏幕中央会显示新倍速。再按 <kbd>Ctrl</kbd> + <kbd>[</kbd> 调回原速。 |
 
-> 用于追踪和统计用户在每个二级域名下的在线时长,并提供友好的可视化统计界面(比如 www.bilibili.com 与 space.bilibili.com 是同一个计时器)
+<details>
+<summary>👉 点击展开：<strong>安装遇到问题？</strong>（只看到代码、找不到扩展、脚本没生效）</summary>
+<br>
 
-### 主要功能
+- **点击安装后只看到代码或下载了文件**　确认当前浏览器已启用 Tampermonkey，再回到脚本列表点击「安装」。如果仍未出现确认页，可参考[官方安装方法](https://www.tampermonkey.net/faq.php?locale=zh&q=Q102)。
+- **工具栏里找不到 Tampermonkey**　点击地址栏旁的拼图图标，在扩展列表中找到 Tampermonkey。
+- **安装后网页没有变化**　点击 Tampermonkey 图标，打开「管理面板」，在「已安装脚本」中确认对应脚本已启用。再检查第 2 步的运行权限和扩展对当前网站的访问权限，然后刷新网页。
 
-- [x] 实时统计当日在线时长
-- [x] 数据使用 GM_setValue 持久化存储
-- [x] 支持同一个二级域名下的时间累计
-- [x] 悬浮固定显示框
-  - 显示当日累计在线时长
-  - 支持拖拽定位
-  - 支持双击收缩/展开
-- [x] 时间格式化显示
-  - 自动转换为时分秒格式
-  - 实时更新显示
-- [x] 图表化数据展示(精确到分钟)
-- [x] 支持查看历史统计
+</details>
 
-### 安装和使用
+## 💬 问题反馈
 
-1. 安装 Tampermonkey 浏览器扩展
-2. 安装该脚本到 Tampermonkey
-3. 访问任意网页即可在右上角看到计时器
-4. 通过以下方式使用：
-   - 查看实时计时
-   - 拖拽调整位置
-   - 双击收缩/展开显示框
-   - 点击"查看统计"按钮查看详细数据
+请在 [GitHub Issues](https://github.com/sansan0/useful-userscripts/issues) 中注明脚本名称、浏览器版本、出问题的页面地址和复现步骤。
 
-![website-time-tracker](_image/website-time-tracker.png)
-
----
+[GPL-3.0 许可证](LICENSE)
